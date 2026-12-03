@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TypeScript Tip Calculator</title>
+</head>
+<body>
+    <h1>Tip Calculator</h1><label for="billAmount">Enter Bill Amount</label>
+    <input type="number" id="billAmount" placeholder="Enter bill amount">
+
+    <br><br>
+
+    <label for="tipPercentage">Select Tip Percentage</label>
+    
+    <select id="tipPercentage">
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+        <option value="20">20%</option>
+    </select>
+
+    <br><br>
+
+    <button id="calculateButton">Calculate Tip</button>
+    
+    <p id="result"></p>
+
+    <!-- The browser runs the compiled JavaScript file, not the .ts file -->
+    <script src="dist/index.js" type="module"></script>
+
+</body>
+</html>
