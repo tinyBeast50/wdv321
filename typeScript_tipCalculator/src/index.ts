@@ -16,5 +16,5 @@ calculateButton.addEventListener("click", () => {
 
     const tip: number= bill *(percentage / 100);
 
-   `Your tip amount is: $${tip.toFixed(2)}`;
+  result.textContent =  `Your tip amount is: $${tip.toFixed(2)}`;
 });
