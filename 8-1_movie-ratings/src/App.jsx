@@ -5,11 +5,12 @@ import MovieList from './components/MovieList';
 function App() {
  
   const [movies, setMovies] = useState([
-    { id: 1, title: "Inception", rating: 0 },
-    { id: 2, title: "The Matrix", rating: 0 }
+    { id: 1, title: "Inception", rating: 0, watched: false },
+    { id: 2, title: "The Matrix", rating: 0, watched: false }
   ]);
 
   const [newMovieTitle, setNewMovieTitle] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     console.log(movies);
@@ -41,8 +42,8 @@ function App() {
         )
       )
     }
- 
   }
+
   const handleResetRating = (movie) => {
       setMovies((currentMovies) =>
         currentMovies.map((currentMovie) =>
@@ -53,17 +54,35 @@ function App() {
   )
 };
 
+//Toggle watched status
+const handleToggleWatched = (movie) => {
+  setMovies((currentMovies) =>
+  currentMovies.map((currentMovie) =>
+    currentMovie.id === movie.id
+  ? { ...currentMovie, watched: !currentMovie.watched }
+  :currentMovie
+  )
+)
+}
 const handleAddMovie = (event) => {
   event.preventDefault();
   
   const title = newMovieTitle.trim();
+  
   if(title === '') {
     alert('Please enter a movie Title');
       return;
   }
     
-    setMovies([...movies, { id: Date.now(), title: title, rating: 0}]);
+    setMovies([...movies, { 
+      id: Date.now(), 
+      title: title, 
+      rating: 0,
+    watched: false
+  }]);
 
+  setNewMovieTitle('');
+    setErrror('')
   }
 
   return (
@@ -73,15 +92,19 @@ const handleAddMovie = (event) => {
       id="movie-title" 
       type="text" 
       placeholder="Enter a movie title" 
+      value={newMovieTitle}
       onChange={(event) => setNewMovieTitle(event.target.value)}
       />
       <button type="button" onClick={handleAddMovie}>Add Movie</button>
  
+ {error && <p className="error">{error}</p>} 
+  
       <MovieList
         movies={movies}
         onIncreaseRating={handleIncreaseRating}
         onDecreaseRating={handleDecreaseRating}
         onResetRating={handleResetRating}
+        onToggleWatched={handleToggleWatched}
       />
     </div>
   )

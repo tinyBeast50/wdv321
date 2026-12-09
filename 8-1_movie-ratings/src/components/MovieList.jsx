@@ -1,6 +1,6 @@
 import MovieCard from "./MovieCard";
  
-function MovieList({movies, onIncreaseRating, onDecreaseRating, onResetRating}) {
+function MovieList({movies, onIncreaseRating, onDecreaseRating, onResetRating, onToggleWatched}) {
   return (
     <>
       {movies.length === 0 ? (
@@ -13,6 +13,7 @@ function MovieList({movies, onIncreaseRating, onDecreaseRating, onResetRating}) 
               onIncreaseRating={onIncreaseRating}
               onDecreaseRating={onDecreaseRating}
               onResetRating={onResetRating}
+              onToggleWatched={onToggleWatched}
             />
         )
       )}
