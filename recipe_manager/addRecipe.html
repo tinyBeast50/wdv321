@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Recipe The Rustic Recipe Book</title>
+
+     <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/recipe.js" defer></script>
+    
+    <script src="js/home.js" defer></script>
+
+    <script src="js/addRecipe.js" defer></script>
+</head>
+<body>
+    
+    <header>
+        <h1>The Rustic Recipe Book</h1>
+        <p>Good Food. Simple Ingredients. Happy Memories</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="addRecipe.html">Add a Recipe</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+
+            <h2>Share Your Favorite Recipe!</h2>
+
+            <p>Every recipe has a story. Share your favorite dishes with our kitchen community</p>
+
+        </section>
+
+        <section class="add-recipe-form">
+
+            <h2>Enter Your Recipe</h2>
+
+            <form id="recipeForm">
+
+                <label for="newRecipeName">Recipe Name</label>
+                <input type="text" id="newRecipeName"required>
+
+                <label for="newRecipeImage">Recipe Image</label>
+                <input type="text" id="newRecipeImage" placeholder="images/my-recipe.jpg">
+
+                <label for="newRecipeServings">Number of Servings</label>
+                <input type="number" id="newRecipeServings" min="1"required>
+
+                <label for="newRecipeDescription">Recipe Description</label>
+                <textarea id="newRecipeDescription" rows="3"required></textarea>
+
+                <h3>Ingredients</h3>
+
+                <div id="newIngredients">
+
+                    <div class="ingredient-input">
+
+                        <input type="text" class="ingredient-name"required>
+
+                        <input type="number" class="ingredient-amount" placeholder="Amount" min="0.01" step="any"required>
+
+                        <input type="text" class="ingredient-unit" placeholder="Unit (cups, pounds, etc.)">
+                    </div>
+                </div>
+
+                <button type="button" id="addIngredientButton">Add Another Ingredient
+                </button>
+
+                <h3>Cooking Instructions</h3>
+
+                <textarea id="newRecipeInstructions" rows="6" placeholder="Enter each instruction on a new line"required></textarea>
+
+                <button type="submit">Save Recipe</button>
+            </form>
+
+            <p id="formMessage"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;2026 The Rustic Recipe Book</p>
+        
+        <h4>**This is a website for academic purposes**</h4>
+    </footer>
+</body>
+</html>
